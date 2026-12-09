@@ -24,7 +24,7 @@ interface InspectContextType {
   currentQuestionIndex: number;
   currentTabThatContainsQuestion: number;
   currentView: QuestionInspectViewMode;
-  setCurrentView: Dispatch<SetStateAction<QuestionInspectViewMode>>;
+  setCurrentView: (view: QuestionInspectViewMode) => void;
   isInspectSidebarOpen: boolean;
   setIsInspectSidebarOpen: Dispatch<SetStateAction<boolean>>;
   sortParameters: SortParameters | undefined;

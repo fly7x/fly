@@ -64,7 +64,7 @@ const SearchClient = ({
           throw new Error("No image selected");
         }
         const { data, error } = await api["visual-search"].search.post({
-          imageBase64,
+          imageBase64: imageBase64 as string,
           filter: currentFilter ?? undefined,
         });
 
@@ -80,7 +80,7 @@ const SearchClient = ({
           throw new Error("No text query");
         }
         const { data, error } = await api["visual-search"].text.post({
-          query,
+          query: query as string,
           filter: currentFilter ?? undefined,
         });
 

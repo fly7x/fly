@@ -51,6 +51,18 @@ const SecondaryMainContent = ({
     questionsForExportRef.current = questionsForExport;
   }, [questionsForExport]);
 
+  const handleSelectAllQuestions = useCallback(() => {
+    if (!topicalData) return;
+    const allIds = topicalData.map((item) => item.question.id);
+    setQuestionsForExport(new Set(allIds));
+    setQuestionsForExportArray(allIds);
+  }, [topicalData]);
+
+  const handleDeselectAllQuestions = useCallback(() => {
+    setQuestionsForExport(new Set());
+    setQuestionsForExportArray([]);
+  }, []);
+
   // Derive partitioned data using useMemo (not useState + useEffect)
   const fullPartitionedData = useMemo(() => {
     if (!topicalData) return undefined;
@@ -254,6 +266,8 @@ const SecondaryMainContent = ({
           setIsExportModeEnabled={setIsExportModeEnabled}
           setQuestionsForExportArray={setQuestionsForExportArray}
           setQuestionsForExport={setQuestionsForExport}
+          useAllQuestions={handleSelectAllQuestions}
+          useNoQuestions={handleDeselectAllQuestions}
         />
       )}
       {Array.isArray(topicalData) && topicalData.length > 0 && (

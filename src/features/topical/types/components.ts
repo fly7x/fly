@@ -7,6 +7,7 @@ import {
   CurrentQuery,
   FilterData,
   SelectedQuestion,
+  SortableTopicalItem,
   SortParameters,
   SubjectMetadata,
   TopicalData,
@@ -82,7 +83,7 @@ export interface FinishedTrackerProps {
 }
 
 export interface SecondaryMainContentProps {
-  topicalData: any;
+  topicalData: SortableTopicalItem[] | null | undefined;
   isQuestionViewDisabled: boolean;
   BETTER_AUTH_URL: string;
   questionInspectRef: RefObject<QuestionInspectRef | null>;
@@ -225,15 +226,43 @@ export interface SecondaryAppSidebarProps {
 }
 
 export interface SecondaryAppUltilityBarProps {
-  [key: string]: any;
+  setIsSidebarOpen: Dispatch<SetStateAction<boolean>>;
+  isQuestionViewDisabled: boolean;
+  sideBarInsetRef: RefObject<HTMLDivElement | null>;
+  fullPartitionedData: SelectedQuestion[][] | undefined;
+  currentChunkIndex: number;
+  setCurrentChunkIndex: Dispatch<SetStateAction<number>>;
+  scrollAreaRef: RefObject<HTMLDivElement | null>;
+  isFilteredDisabled: boolean;
+  sortParameters: SortParameters;
+  isExportModeEnabled: boolean;
+  setSortParameters: Dispatch<SetStateAction<SortParameters>>;
+  setIsQuestionInspectOpen?: Dispatch<SetStateAction<QuestionInspectOpenState>>;
+  isSidebarOpen: boolean;
 }
 
 export interface ExportReviewDialogProps {
-  [key: string]: any;
+  isOpen: boolean;
+  setIsOpen: Dispatch<SetStateAction<boolean>>;
+  questionsForExport: Set<string>;
+  questionsForExportArray: string[];
+  setQuestionsForExport: Dispatch<SetStateAction<Set<string>>>;
+  setQuestionsForExportArray: Dispatch<SetStateAction<string[]>>;
+  allQuestions: SelectedQuestion[];
 }
 
 export interface ExportSelectListProps {
-  [key: string]: any;
+  isOpen: boolean;
+  canReorder: boolean;
+  questionsForExportArray: string[];
+  setQuestionsForExportArray: Dispatch<SetStateAction<string[]>>;
+  filteredQuestions: SelectedQuestion[];
+  toggleQuestion: (questionId: string) => void;
+  currentlyPreviewQuestion: string | null;
+  setCurrentlyPreviewQuestion: Dispatch<SetStateAction<string | null>>;
+  allQuestions: SelectedQuestion[];
+  questionsForExport: Set<string>;
+  setIsMobilePreviewOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 export interface BookmarkSearchInputProps {
@@ -257,7 +286,10 @@ export interface QuestionHoverCardProps {
 }
 
 export interface BrowseMoreQuestionsProps {
-  [key: string]: any;
+  partitionedTopicalData: SelectedQuestion[][] | undefined;
+  onQuestionClick: (questionId: string) => void;
+  isBrowseMoreOpen: boolean;
+  setIsBrowseMoreOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 export interface AnnotatableInspectImageProps {
