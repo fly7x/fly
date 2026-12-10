@@ -74,7 +74,17 @@ export interface AppUltilityBarRef {
 }
 
 export interface AppSidebarProps {
-  [key: string]: any;
+  currentQuery: CurrentQuery;
+  setCurrentQuery: Dispatch<SetStateAction<CurrentQuery>>;
+  setIsSearchEnabled: Dispatch<SetStateAction<boolean>>;
+  filterUrl: string;
+  isExportModeEnabled: boolean;
+  mountedRef: RefObject<boolean>;
+  searchParams: { [key: string]: string | string[] | undefined };
+  setIsValidSearchParams: Dispatch<SetStateAction<boolean>>;
+  isTopicalDataFetching: boolean;
+  appUltilityBarRef: RefObject<AppUltilityBarRef | null>;
+  recentQueryRef: RefObject<RecentQueryRef | null>;
 }
 
 export interface FinishedTrackerProps {
@@ -89,7 +99,7 @@ export interface SecondaryMainContentProps {
   questionInspectRef: RefObject<QuestionInspectRef | null>;
   listId?: string;
   preContent?: ReactNode;
-  breadcrumbContent: (props: any) => ReactNode;
+  breadcrumbContent: (props: BreadcrumbContentProps) => ReactNode;
   mainContent: ReactNode;
 }
 
@@ -102,7 +112,20 @@ export interface InspectSidebarRef {
 }
 
 export interface InspectUltilityBarProps {
-  [key: string]: any;
+  isAnnotationGuardDialogOpen: boolean;
+  setIsAnnotationGuardDialogOpen: Dispatch<SetStateAction<boolean>>;
+  currentView: QuestionInspectViewMode;
+  setCurrentView: (view: QuestionInspectViewMode) => void;
+  currentQuestionData: SelectedQuestion | undefined;
+  listId: string | undefined;
+  navigationButtonsContainerRef: RefObject<HTMLDivElement | null>;
+  sortParameters: SortParameters | undefined;
+  setSortParameters: Dispatch<SetStateAction<SortParameters>> | undefined;
+  isInspectSidebarOpen: boolean;
+  setIsInspectSidebarOpen: Dispatch<SetStateAction<boolean>>;
+  BETTER_AUTH_URL: string;
+  sideBarInsetRef: RefObject<HTMLDivElement | null>;
+  isHavingUnsafeChangesRef: IsHavingUnsafeChangesRef;
 }
 
 export interface InspectUltilityBarRef {
@@ -204,25 +227,64 @@ export interface BookmarkListRef {
 }
 
 export interface PdfViewerWrapperHandle {
-  [key: string]: any;
+  instance: WebViewerInstance | null;
+  exportAnnotations: () => Promise<string | null>;
+  exportPdfWithAnnotations: () => Promise<Blob | null>;
+  deleteAllAnnotations: () => void;
 }
 
 export interface AnnotatableImagesUpdaterProps {
-  [key: string]: any;
+  isMounted: boolean;
+  elementRef: RefObject<HTMLDivElement | null>;
+  elementRootRef: RefObject<Root | null>;
+  typeOfView: "question" | "answer";
+  isHavingUnsafeChangesRef: IsHavingUnsafeChangesRef;
+  componentRef: RefObject<AnnotatableInspectImagesHandle | null>;
+  setIsAnnotationGuardDialogOpen: Dispatch<SetStateAction<boolean>>;
+  isAnnotationGuardDialogOpen: boolean;
+  question: SelectedQuestion | undefined;
 }
 
 export interface BreadcrumbContentProps {
-  totalQuestions: number;
-  finishedQuestions: number;
-  [key: string]: any;
+  totalQuestions?: number;
+  finishedQuestions?: number;
+  sortParameters: SortParameters;
+  setSortParameters: Dispatch<SetStateAction<SortParameters>>;
+  fullPartitionedData: SelectedQuestion[][] | undefined;
+  currentChunkIndex: number;
+  setCurrentChunkIndex: Dispatch<SetStateAction<number>>;
+  isExportModeEnabled: boolean;
+  scrollAreaRef: RefObject<HTMLDivElement | null>;
 }
 
 export interface AppMainContentProps {
-  [key: string]: any;
+  isExportModeEnabled: boolean;
+  setIsExportModeEnabled: Dispatch<SetStateAction<boolean>>;
+  currentQuery: CurrentQuery;
+  topicalData: { data: SelectedQuestion[]; isRateLimited: boolean } | undefined;
+  isSearchEnabled: boolean;
+  appUltilityBarRef: RefObject<AppUltilityBarRef | null>;
+  isTopicalDataError: boolean;
+  isTopicalDataFetching: boolean;
+  isTopicalDataFetched: boolean;
+  isValidSearchParams: boolean;
+  BETTER_AUTH_URL: string;
+  refetchTopicalData: () => unknown;
+  mountedRef: RefObject<boolean>;
+  searchParams: { [key: string]: string | string[] | undefined };
+  sideBarInsetRef: RefObject<HTMLDivElement | null>;
+  ultilityRef: RefObject<HTMLDivElement | null>;
+  filterUrl: string;
 }
 
 export interface SecondaryAppSidebarProps {
-  [key: string]: any;
+  subjectMetadata: SubjectMetadata | null;
+  currentFilter: SubjectMetadata | null;
+  setCurrentFilter: Dispatch<SetStateAction<SubjectMetadata | null>>;
+  isSidebarOpen: boolean;
+  setIsSidebarOpen: Dispatch<SetStateAction<boolean>>;
+  selectedCurriculumn: ValidCurriculum | null;
+  selectedSubject: string | null;
 }
 
 export interface SecondaryAppUltilityBarProps {
@@ -266,23 +328,55 @@ export interface ExportSelectListProps {
 }
 
 export interface BookmarkSearchInputProps {
-  [key: string]: any;
+  searchInput: string;
+  setSearchInput: Dispatch<SetStateAction<string>>;
+  searchInputRef: RefObject<HTMLInputElement | null>;
+  setOpen: Dispatch<SetStateAction<boolean>>;
 }
 
 export interface BookmarkListProps {
-  [key: string]: any;
+  setOpen: Dispatch<SetStateAction<boolean>>;
+  question: SelectedQuestion;
+  listId?: string;
+  isAnnotationGuardDialogOpen?: boolean;
+  setIsAnnotationGuardDialogOpen?: Dispatch<SetStateAction<boolean>>;
+  isHavingUnsafeChangesRef?: IsHavingUnsafeChangesRef;
 }
 
 export interface BookmarkItemProps {
-  [key: string]: any;
+  listName: string;
+  listId: string;
+  visibility: "public" | "private";
+  question: SelectedQuestion;
+  chosenBookmarkList: Set<string>;
 }
 
 export interface BookmarkActionDialogsProps {
-  [key: string]: any;
+  question: SelectedQuestion;
+  listId?: string;
+  searchInputRef: RefObject<HTMLInputElement | null>;
+  chosenBookmarkList: Set<string>;
+  isHavingUnsafeChangesRef?: IsHavingUnsafeChangesRef;
+  isAnnotationGuardDialogOpen?: boolean;
+  setIsAnnotationGuardDialogOpen?: Dispatch<SetStateAction<boolean>>;
 }
 
 export interface QuestionHoverCardProps {
-  [key: string]: any;
+  question: SelectedQuestion;
+  isThisTheCurrentQuestion: boolean;
+  navigateToQuestion: (params: {
+    questionId: string;
+    scroll?: boolean;
+    showAnnotationGuard?: boolean;
+  }) => void;
+  isMobileDevice: boolean;
+  listId?: string;
+  isInspectSidebarOpen: boolean;
+  resetScrollPositions: () => void;
+  isHavingUnsafeChangesRef?: IsHavingUnsafeChangesRef;
+  setIsAnnotationGuardDialogOpen?: Dispatch<SetStateAction<boolean>>;
+  isAnnotationGuardDialogOpen?: boolean;
+  setCurrentQuestionId?: Dispatch<SetStateAction<string | undefined>>;
 }
 
 export interface BrowseMoreQuestionsProps {
@@ -293,15 +387,41 @@ export interface BrowseMoreQuestionsProps {
 }
 
 export interface AnnotatableInspectImageProps {
-  [key: string]: any;
+  question: SelectedQuestion | undefined;
+  isSessionFetching: boolean;
+  userName: string | undefined;
+  typeOfView: "question" | "answer";
+  setIsCalculatorOpen: Dispatch<SetStateAction<boolean>>;
+  isCalculatorOpen: boolean;
+  imageTheme: "light" | "dark";
+  initialXfdf?: string | null;
+  isSavedActivitiesLoading: boolean;
+  isSavedActivitiesError: boolean;
+  onSaveAnnotations: (
+    data: { questionId: string; questionXfdf?: string; answerXfdf?: string },
+    callbacks?: { onSuccess?: () => void },
+  ) => void;
+  isHavingUnsafeChangesRef: IsHavingUnsafeChangesRef;
+  isAnnotationGuardDialogOpen: boolean;
+  isSavingAnnotations: boolean;
+  isAuthenticated: boolean;
 }
 
 export interface AnnotatableInspectImagesHandle {
-  [key: string]: any;
+  isEditMode: boolean;
 }
 
 export interface InnitPdfProps {
-  [key: string]: any;
+  pdfBlob: Blob;
+  pdfViewerRef: RefObject<PdfViewerWrapperHandle | null>;
+  pdfViewerElementRef: RefObject<HTMLDivElement | null>;
+  pdfViewerRootRef: RefObject<Root | null>;
+  onDocumentLoaded?: () => void;
+  onUnmount?: () => void;
+  author: string | undefined;
+  fileName: string;
+  initialXfdf?: string | null;
+  onAnnotationsChanged?: (xfdf: string) => void;
 }
 
 export type UnsafeChangesState = {

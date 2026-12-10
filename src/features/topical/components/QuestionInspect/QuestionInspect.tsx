@@ -125,6 +125,9 @@ const QuestionInspect = memo(function QuestionInspect({
       [partitionedTopicalData],
     );
 
+    // Syncs local state to the externally-controlled isInspectOpen prop when the
+    // inspector is opened for a question.
+    /* eslint-disable react-hooks/set-state-in-effect */
     useEffect(() => {
       if (isInspectOpen.isOpen && isInspectOpen.questionId) {
         setCurrentQuestionId(isInspectOpen.questionId);
@@ -133,6 +136,7 @@ const QuestionInspect = memo(function QuestionInspect({
         );
       }
     }, [isInspectOpen, calculateTabThatQuestionResidesIn]);
+    /* eslint-enable react-hooks/set-state-in-effect */
 
     const handleOpenChange = useCallback(
       (open: boolean) => {
