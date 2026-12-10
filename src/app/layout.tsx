@@ -5,20 +5,27 @@ import { AuthProvider } from "@/context/AuthContext";
 import { QueryProvider } from "@/context/QueryProvider";
 import { ThemeProvider } from "@/context/ThemeProvider";
 import type { Metadata } from "next";
-import { Inter, Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 import "./globals.css";
 
-const inter = Inter({
+// Self-hosted (OFL-licensed) in place of next/font/google, which needs a
+// live fetch to fonts.googleapis.com at build time that this environment
+// cannot make. Same family, weights and rendering as before.
+const inter = localFont({
   variable: "--font-inter",
-  subsets: ["latin"],
+  src: [
+    { path: "../assets/fonts/inter/Inter-Regular.otf", weight: "400", style: "normal" },
+    { path: "../assets/fonts/inter/Inter-Medium.otf", weight: "500", style: "normal" },
+    { path: "../assets/fonts/inter/Inter-SemiBold.otf", weight: "600", style: "normal" },
+    { path: "../assets/fonts/inter/Inter-Bold.otf", weight: "700", style: "normal" },
+  ],
 });
 
-const roboto = Roboto({
+const roboto = localFont({
   variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  src: [{ path: "../assets/fonts/roboto/Roboto-Variable.ttf", weight: "100 900", style: "normal" }],
 });
 
 export const metadata: Metadata = {

@@ -14,7 +14,14 @@ const MAINTENANCE_PROTECTED_ROUTES = [
   "/disclaimer",
 ];
 
-export async function proxy(request: NextRequest) {
+// Next.js 16 renamed middleware to "Proxy", which always forces the
+// Node.js runtime — unsupported by OpenNext's Cloudflare adapter. Using the
+// legacy `middleware.ts` filename/export keeps identical request-handling
+// logic but still allows picking the Edge runtime below, which this file
+// is compatible with (no Node-only APIs, just fetch/NextResponse).
+export const runtime = "experimental-edge";
+
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Check if this path should be protected and redirect to maintenance

@@ -6,14 +6,18 @@ import AnimatedText from "@/features/home/components/animation/AnimatedText";
 import RotatingText from "@/features/home/components/animation/RotatingText";
 import { cn } from "@/lib/utils";
 import { Sparkles } from "lucide-react";
-import { Bricolage_Grotesque } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 import { Particles } from "./particles";
 import { Spotlight } from "./spotlight";
 
-const brico = Bricolage_Grotesque({
-  subsets: ["latin"],
+// Self-hosted (OFL-licensed) in place of next/font/google — see src/app/layout.tsx for why.
+const brico = localFont({
+  src: [
+    { path: "../../../assets/fonts/bricolage-grotesque/BricolageGrotesque-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../../../assets/fonts/bricolage-grotesque/BricolageGrotesque-Bold.ttf", weight: "700", style: "normal" },
+  ],
 });
 
 export default function Home() {

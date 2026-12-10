@@ -5,6 +5,13 @@ import { ADMIN_NAVIGATION_ITEMS } from "@/features/admin/constants/constants";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
+// This layout checks the session (D1 lookup via Better Auth) before any
+// Next.js dynamic API is invoked, so Next would otherwise try to prerender
+// it statically at build time and OpenNext would try to open a real D1
+// connection during the build. The admin panel is always session-gated and
+// can never legitimately be static, so force dynamic rendering explicitly.
+export const dynamic = "force-dynamic";
+
 const AdminContent = async ({ children }: { children: React.ReactNode }) => {
   const session = await verifySession();
 
