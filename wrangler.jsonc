@@ -22,12 +22,21 @@
       "database_id": "876f49ff-15fe-4fa5-acda-1e0ab7f29407",
     },
   ],
-  "r2_buckets": [
-    {
-      "binding": "MAIN_BUCKET",
-      "bucket_name": "noteoverflow",
-    },
-  ],
+  // R2 is not yet enabled on this Cloudflare account (requires adding a payment
+  // method in the dashboard, which the user has deferred for now). Wrangler
+  // validates bindings against resources that actually exist at deploy time,
+  // so this binding is temporarily removed to allow deployment. The only
+  // feature that depends on it is the admin "upload question image" flow
+  // (src/features/admin/server/actions.ts -> uploadToR2), which already
+  // fails gracefully (returns an error response, does not crash) when the
+  // binding is absent. Nothing else in the app touches R2. Re-add this block
+  // once R2 is enabled:
+  // "r2_buckets": [
+  //   {
+  //     "binding": "MAIN_BUCKET",
+  //     "bucket_name": "noteoverflow",
+  //   },
+  // ],
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
@@ -67,12 +76,22 @@
   "placement": {
     "mode": "off",
   },
-  "vectorize": [
-    {
-      "binding": "QUESTION_SEMANTIC_SEARCH_VECTORIZE",
-      "index_name": "question-semantic-search",
-    },
-  ],
+  // The Vectorize index "question-semantic-search" does not exist yet (no
+  // tool available in this session to create it, and the D1 database has no
+  // questions to index yet anyway). Wrangler validates bindings against
+  // resources that actually exist at deploy time, so this binding is
+  // temporarily removed. The only feature that depends on it is visual/
+  // semantic search on the /search page (src/server/api/visual-search/*),
+  // which already fails gracefully (try/catch, returns a search error) when
+  // the binding is absent. Core browsing, auth, bookmarks, and PDF viewing
+  // are unaffected. Vectorize has a free tier (no payment method required,
+  // unlike R2). Re-add this block once the index is created:
+  // "vectorize": [
+  //   {
+  //     "binding": "QUESTION_SEMANTIC_SEARCH_VECTORIZE",
+  //     "index_name": "question-semantic-search",
+  //   },
+  // ],
   "ai": {
     "binding": "AI",
   },
