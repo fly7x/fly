@@ -1,18 +1,5 @@
-import { betterFetch } from "@better-fetch/fetch";
-import type { Session, User } from "better-auth/types";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
-
-// Routes that should redirect non-owners to maintenance
-const MAINTENANCE_PROTECTED_ROUTES = [
-  "/",
-  "/topical",
-  "/search",
-  "/dashboard",
-  "/admin",
-  "/resources",
-  "/disclaimer",
-];
 
 // Next.js 16 renamed middleware to "Proxy", which always forces the
 // Node.js runtime — unsupported by OpenNext's Cloudflare adapter. Using the
@@ -21,36 +8,12 @@ const MAINTENANCE_PROTECTED_ROUTES = [
 // is compatible with (no Node-only APIs, just fetch/NextResponse).
 export const runtime = "experimental-edge";
 
-export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  // Check if this path should be protected and redirect to maintenance
-  const isMaintenanceProtected = MAINTENANCE_PROTECTED_ROUTES.some(
-    (route) => pathname === route || (route !== "/" && pathname.startsWith(`${route}/`)),
-  );
-
-  if (!isMaintenanceProtected) {
-    return NextResponse.next();
-  }
-
-  // Get session from better-auth
-  const { data: session } = await betterFetch<{
-    session: Session;
-    user: User & { role?: string };
-  }>("/api/auth/get-session", {
-    baseURL: request.nextUrl.origin,
-    headers: {
-      cookie: request.headers.get("cookie") || "",
-    },
-  });
-
-  // If user is owner, allow access
-  if (session?.user?.role === "owner") {
-    return NextResponse.next();
-  }
-
-  // Redirect non-owners to maintenance
-  return NextResponse.redirect(new URL("/maintenance", request.url));
+// This previously redirected every non-"owner" visitor on most routes to
+// /maintenance (the original repo's own maintenance-mode toggle, left on).
+// Disabled so the real application loads for everyone again. The
+// /maintenance page itself is untouched and still reachable directly.
+export async function middleware(_request: NextRequest) {
+  return NextResponse.next();
 }
 
 export const config = {
