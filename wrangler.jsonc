@@ -19,7 +19,7 @@
     {
       "binding": "MAIN_DB",
       "database_name": "noteoverflow",
-      "database_id": "0c4c1b6d-e9fa-4191-b87f-72fb7dd3fbfa",
+      "database_id": "876f49ff-15fe-4fa5-acda-1e0ab7f29407",
     },
   ],
   "r2_buckets": [
@@ -31,15 +31,15 @@
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
-      "id": "966d0d6109f7487c819d70f64e72d4fd",
+      "id": "f870ad92466f4c78aeebfb4c4054451a",
     },
     {
       "binding": "TOPICAL_CACHE",
-      "id": "83f710e2d64c48e09b4606f6bd30cddb",
+      "id": "6fa02a19828c4ee1ac3e8565760d1115",
     },
     {
       "binding": "SEMANTIC_SEARCH_CACHE",
-      "id": "df3bf5cd8d8c47d2bddba6cadeddb899",
+      "id": "dddb0af89a55493082a9cd1fe57aaf27",
     },
   ],
   "durable_objects": {
