@@ -92,7 +92,18 @@
   //     "index_name": "question-semantic-search",
   //   },
   // ],
-  "ai": {
-    "binding": "AI",
-  },
+  // Workers AI bindings can never be locally simulated (Cloudflare always
+  // proxies them to the real account), so OpenNext's deploy step tries to
+  // open a real remote preview session purely to resolve this binding's env
+  // vars before deploying -- and that session creation is failing on this
+  // account ("Could not create remote preview session on your account"),
+  // blocking the deploy entirely. AI is used only by the same visual/
+  // semantic search feature as Vectorize above (src/server/api/
+  // visual-search/*), already wrapped in try/catch. Temporarily removing
+  // this binding too so the deploy can proceed. Re-add once remote preview
+  // sessions work on this account (or once R2/Vectorize are set up and the
+  // underlying cause is revisited):
+  // "ai": {
+  //   "binding": "AI",
+  // },
 }
