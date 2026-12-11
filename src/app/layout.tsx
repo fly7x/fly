@@ -1,4 +1,4 @@
-import NavBar from "@/components/NavBar/NavBar";
+import { AppShell } from "@/components/layout/AppShell";
 import { Toaster } from "@/components/ui/sonner";
 import { LOGO_MAIN_COLOR } from "@/constants/constants";
 import { AuthProvider } from "@/context/AuthContext";
@@ -29,13 +29,13 @@ const roboto = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "NoteOverflow - Rebuilding on Solid Foundations",
+  title: "NoteOverflow - Past Papers & Study Desk",
   description:
-    "NoteOverflow is being rebuilt properly. Learn about our journey, what we learned, and what's next.",
+    "Browse Cambridge and Edexcel past papers by topic, annotate question papers and mark schemes side by side, and track your study progress.",
   openGraph: {
-    title: "NoteOverflow - Rebuilding on Solid Foundations",
+    title: "NoteOverflow - Past Papers & Study Desk",
     description:
-      "NoteOverflow is being rebuilt properly. Learn about our journey, what we learned, and what's next.",
+      "Browse Cambridge and Edexcel past papers by topic, annotate question papers and mark schemes side by side, and track your study progress.",
     url: "https://noteoverflow.com/",
     siteName: "NoteOverflow",
     images: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: "/assets/thumbnail.webp",
         width: 1200,
         height: 627,
-        alt: "NoteOverflow - Rebuilding on Solid Foundations",
+        alt: "NoteOverflow - Past Papers & Study Desk",
         type: "image/webp",
       },
     ],
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/assets/thumbnail.webp",
-        alt: "NoteOverflow - Rebuilding on Solid Foundations",
+        alt: "NoteOverflow - Past Papers & Study Desk",
       },
     ],
   },
@@ -89,17 +89,17 @@ export default function RootLayout({
         </Script>
 
         <meta
-          content="NoteOverflow is being rebuilt properly. Learn about our journey, what we learned, and what's next."
+          content="Browse Cambridge and Edexcel past papers by topic, annotate question papers and mark schemes side by side, and track your study progress."
           name="description"
         />
         <meta name="image" content="/assets/thumbnail.webp" />
         <meta name="author" content="Mr. Cao Cu Chinh" />
         <meta name="theme-color" content={LOGO_MAIN_COLOR} />
         <meta name="og:image" content="/assets/thumbnail.webp" />
-        <meta name="og:title" content="NoteOverflow - Rebuilding on Solid Foundations" />
+        <meta name="og:title" content="NoteOverflow - Past Papers & Study Desk" />
         <meta
           name="og:description"
-          content="NoteOverflow is being rebuilt properly. Learn about our journey, what we learned, and what's next."
+          content="Browse Cambridge and Edexcel past papers by topic, annotate question papers and mark schemes side by side, and track your study progress."
         />
         <meta name="og:url" content="https://noteoverflow.com/" />
         <meta name="og:type" content="website" />
@@ -109,8 +109,8 @@ export default function RootLayout({
         <meta name="og:image:height" content="627" />
         <meta property="article:author" content="Mr. Cao Cu Chinh" />
         <meta property="article:publisher" content="Mr. Cao Cu Chinh" />
-        <meta name="twitter:image:alt" content="NoteOverflow - Rebuilding on Solid Foundations" />
-        <meta property="og:image:alt" content="NoteOverflow - Rebuilding on Solid Foundations" />
+        <meta name="twitter:image:alt" content="NoteOverflow - Past Papers & Study Desk" />
+        <meta property="og:image:alt" content="NoteOverflow - Past Papers & Study Desk" />
         <link href="/assets/favicon.ico" rel="icon" />
         <link rel="apple-touch-icon" href="/assets/favicon.ico" />
         <link rel="canonical" href="https://noteoverflow.com/" />
@@ -126,7 +126,7 @@ export default function RootLayout({
               enableSystem={false}
             >
               <NextTopLoader color={LOGO_MAIN_COLOR} zIndex={99_999_999} />
-              <NavBar />
+              <AppShell />
               {children}
             </ThemeProvider>
 

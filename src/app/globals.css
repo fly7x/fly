@@ -5,21 +5,21 @@
 
 /* Theme-independent variables for specific components */
 :root {
-  /* Navbar specific variables */
-  --navbar-bg: oklch(0.145 0 0);
-  --navbar-text: oklch(0.985 0 0);
-  --navbar-border: oklch(1 0 0 / 25%);
-  --navbar-input-border: oklch(1 0 0 / 40%);
-  --navbar-button-bg: oklch(0.269 0 0);
+  /* Navbar specific variables -- re-themed for the premium dark redesign */
+  --navbar-bg: oklch(0.16 0.014 280 / 70%);
+  --navbar-text: oklch(0.97 0.005 280);
+  --navbar-border: oklch(1 0 0 / 10%);
+  --navbar-input-border: oklch(1 0 0 / 14%);
+  --navbar-button-bg: oklch(0.24 0.02 280);
   --navbar-button-hover: oklch(0.985 0 0 / 80%);
-  --navbar-skelenton: oklch(0.269 0 0);
+  --navbar-skelenton: oklch(0.24 0.02 280);
 
-  /* Home page specific variables */
-  --home-page-bg: oklch(0.145 0 0);
-  --home-page-text: oklch(0.985 0 0);
-  --home-page-text-muted: oklch(0.985 0 0 / 50%);
-  --home-page-border: oklch(0.985 0 0 / 20%);
-  --home-page-hover-bg: oklch(0.985 0 0 / 10%);
+  /* Home page specific variables -- re-themed for the premium dark redesign */
+  --home-page-bg: oklch(0.1 0.012 280);
+  --home-page-text: oklch(0.97 0.005 280);
+  --home-page-text-muted: oklch(0.97 0.005 280 / 55%);
+  --home-page-border: oklch(1 0 0 / 12%);
+  --home-page-hover-bg: oklch(1 0 0 / 8%);
   --sidebar: hsl(0 0% 98%);
   --sidebar-foreground: hsl(240 5.3% 26.1%);
   --sidebar-primary: hsl(240 5.9% 10%);
@@ -28,6 +28,50 @@
   --sidebar-accent-foreground: hsl(240 5.9% 10%);
   --sidebar-border: hsl(220 13% 91%);
   --sidebar-ring: hsl(217.2 91.2% 59.8%);
+
+  /* ---- Premium dark / liquid-glass design tokens (new) ---- */
+  /* Base surface scale: near-black -> charcoal */
+  --surface-0: oklch(0.09 0.01 280); /* page background */
+  --surface-1: oklch(0.13 0.014 280); /* raised panels */
+  --surface-2: oklch(0.17 0.016 280); /* cards, popovers */
+  --surface-3: oklch(0.22 0.018 280); /* hover / active */
+  --surface-border: oklch(1 0 0 / 10%);
+  --surface-border-strong: oklch(1 0 0 / 18%);
+
+  /* Accent ramp: violet -> blue -> cyan */
+  --accent-violet: oklch(0.62 0.23 302);
+  --accent-blue: oklch(0.62 0.21 265);
+  --accent-cyan: oklch(0.75 0.14 210);
+  --accent-gradient: linear-gradient(
+    120deg,
+    var(--accent-violet) 0%,
+    var(--accent-blue) 55%,
+    var(--accent-cyan) 100%
+  );
+
+  /* Glow */
+  --glow-violet: 0 0 40px oklch(0.62 0.23 302 / 35%);
+  --glow-blue: 0 0 40px oklch(0.62 0.21 265 / 35%);
+  --glow-soft: 0 0 24px oklch(0.62 0.21 265 / 20%);
+
+  /* Liquid glass surface tokens */
+  --glass-bg: oklch(1 0 0 / 6%);
+  --glass-bg-strong: oklch(1 0 0 / 10%);
+  --glass-border: oklch(1 0 0 / 14%);
+  --glass-highlight: oklch(1 0 0 / 22%);
+  --glass-blur: 20px;
+  --glass-saturate: 150%;
+
+  /* Motion */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+
+  /* Shared app shell metrics */
+  --topbar-height: 4rem;
+  --sidebar-width: 17rem;
+  --sidebar-rail-width: 4.5rem;
 }
 
 @theme inline {
@@ -126,40 +170,40 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --background-secondary: oklch(0.252 0 89.88);
-  --logo-main-color: oklch(0.6236 0.206275 255.1294);
+  --background: var(--surface-0);
+  --background-secondary: var(--surface-1);
+  --logo-main-color: var(--accent-blue);
   --logo-secondary-color: oklch(0.1344 0 89.88);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --foreground: oklch(0.97 0.005 280);
+  --card: var(--surface-1);
+  --card-foreground: oklch(0.97 0.005 280);
+  --popover: var(--surface-2);
+  --popover-foreground: oklch(0.97 0.005 280);
+  --primary: var(--accent-blue);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--surface-2);
+  --secondary-foreground: oklch(0.97 0.005 280);
+  --muted: var(--surface-2);
+  --muted-foreground: oklch(0.72 0.01 280);
+  --accent: var(--surface-3);
+  --accent-foreground: oklch(0.97 0.005 280);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  --border: var(--surface-border);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
+  --ring: var(--accent-blue);
+  --chart-1: var(--accent-violet);
+  --chart-2: var(--accent-blue);
+  --chart-3: var(--accent-cyan);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: var(--surface-1);
+  --sidebar-foreground: oklch(0.97 0.005 280);
+  --sidebar-primary: var(--accent-blue);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: var(--surface-2);
+  --sidebar-accent-foreground: oklch(0.97 0.005 280);
+  --sidebar-border: var(--surface-border);
+  --sidebar-ring: var(--accent-blue);
 }
 
 @layer base {
@@ -201,4 +245,55 @@ html body[data-scroll-locked] {
 .mansory-item {
   break-inside: avoid;
   margin-bottom: 10px;
+}
+
+/* ---- Liquid glass utilities ----
+ * Safari (desktop + iOS) supports backdrop-filter but is pickier about
+ * stacking contexts and perf than Chromium, so the blur radius is kept
+ * modest and -webkit-backdrop-filter is always paired with it. Browsers
+ * with no backdrop-filter support at all (detected via @supports) fall
+ * back to a plain translucent surface - still readable, no glass look,
+ * but never invisible or broken.
+ */
+.glass-surface {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 8px 32px oklch(0 0 0 / 35%);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-surface {
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background: var(--surface-2);
+  }
+}
+
+.glass-surface-strong {
+  background: var(--glass-bg-strong);
+}
+
+.glow-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
